@@ -97,6 +97,7 @@ Optional parameters control the landscape-specific choices:
 - `landscape_winner_star=true` puts a ★ in front of an award winner's badge label, as `sash_winner_star` does on a portrait.
 - `landscape_logo_scale=0.5–1.5` (default `1.0`) scales the box the logo, or the title standing in for one, is fitted to.
 - `landscape_logo_y=-0.2–0.2` (default `0`) moves the logo, or the title standing in for one, up (negative) or down (positive) by that fraction of the height.
+- `landscape_poster_first=true` (default `false`) uses the poster art, cut to 16:9 as `landscape_poster_crop` does, for every landscape card, even when a backdrop exists.
 - `landscape_rating_badges=true` shows the `rating_badges` sites' own scores, each behind its logo, in place of the score on the info line, with `landscape_rating_badge_max`, `landscape_rating_badge_scale`, `landscape_rating_badge_style` (each falling back to the portrait's plain name) and the per-kind sites as on a portrait (`landscape_score_out_of_10` sets the P+ scale's form). Short of room the genre drops first, then the year, then badges from the end. `landscape_rating_badge_list=` gives landscape its own sites, spelled as `rating_badges` is (kinds included), in place of the portrait's: a `{shape}` URL can then show different sites on each layout. Absent, landscape uses `rating_badges`; present but empty, it shows none.
 - `landscape_color_link=off|badge_follows_vignette|vignette_follows_badge` links the colour of the info badge and a tinted band: the badge takes the band's colour, or the band takes the whole-frame colour the badge uses. Only the hue is shared — the band still darkens it, the badge still lifts it for legibility.
 - `landscape_<name>` sets a landscape-only value for a setting both shapes read: `vignette_poster_color_bottom`, `vignette_color_ramp`, `vignette_color_local`, `vignette_color_style`, `vignette_color_saturation`, `vignette_color_lightness`, `vignette_color_blur`, `hide_genre`, `hide_year`, `hide_rating`, `textless`, `sash_mode`, `sash_priority`, `meta_order`, `rating_badge_max`, `rating_badge_scale`, `rating_badge_style`, and the graphic badges' `badge_quality_style`, `badge_cert_style`, `badge_logo_style`, `badge_cinema_style` and `badge_logo_scale`. A landscape render reads `landscape_<name>`, then `<name>`, then its own default, and a portrait render never reads it — which is what lets one `shape={shape}` URL give each layout different values.
@@ -263,6 +264,7 @@ Every setting has a short name, and the configurator writes those: `vpcb=e0b84f`
 | `landscape_logo_y` | `_ly` |
 | `landscape_meta_order` | `_mo` |
 | `landscape_poster_crop` | `_pc` |
+| `landscape_poster_first` | `_pf` |
 | `landscape_rating_badge_max` | `_rbm` |
 | `landscape_rating_badge_scale` | `_rbs` |
 | `landscape_rating_badge_style` | `_rbst` |

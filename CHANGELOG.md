@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Poster as landscape background
+
+- New `landscape_poster_first` (`_pf`) and a configurator toggle use the
+  poster, cut to 16:9, for landscape cards even when a backdrop exists.
+
 ### Landscape logo vertical position
 
 - New `landscape_logo_y` (`_ly`, `-0.2–0.2`, default `0`) and a Logo Vertical

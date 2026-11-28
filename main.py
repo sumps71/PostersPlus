@@ -2461,6 +2461,8 @@ class RequestConfig:
     # With no backdrop from any source (nor an anime provider's banner),
     # crop the poster art to 16:9 rather than drawing the genre canvas.
     landscape_poster_crop: bool = False
+    # Use the poster art, cut to 16:9, even when a backdrop exists.
+    landscape_poster_first: bool = False
     # Where the info badge sits: a corner ("top_left" | "top_right" |
     # "bottom_left" | "bottom_right") or "logo", stacked on the logo; with no
     # logo of ours drawn it takes the logo's slot itself.  A badge that lands
@@ -3184,7 +3186,7 @@ _SIGNATURE_OMIT_AT_DEFAULT = {"poster_width": 500, "accent_bar_style": "floating
                               "badge_overflow": "move",
                               "badge_legacy_style": graphic_badges.DEFAULT_LEGACY_STYLE,
                               "badge_cert_country": certifications.DEFAULT_COUNTRY,
-                              "landscape_poster_crop": False,
+                              "landscape_poster_crop": False, "landscape_poster_first": False,
                               "original_labels": "",
                               "anime_provider_art": "provider",
                               "landscape_anime_provider_art": "provider",
@@ -3716,6 +3718,7 @@ def build_request_config(params: dict) -> RequestConfig:
             cfg, params, "landscape_art_source",
             _offered_art_sources(cinemeta_has_art=cfg.landscape_art != "original"))
         cfg.landscape_poster_crop = _b("landscape_poster_crop", cfg.landscape_poster_crop)
+        cfg.landscape_poster_first = _b("landscape_poster_first", cfg.landscape_poster_first)
     cfg.sash_priority        = _parse_sash_priority(params.get("sash_priority"))
     cfg.rating_text_color    = _parse_hex_color(params.get("rating_text_color"))
     cfg.sash_text_color      = _parse_hex_color(params.get("sash_text_color"))
@@ -12705,8 +12708,11 @@ async def get_poster(
                                 f"{_ls_path} (priority={rcfg.logo_priority})")
                 else:
                     _carry_on_below_art()
+            if rcfg.landscape_poster_first and poster_path:
+                # The user wants the poster cut, not the backdrop.
+                _ls_path = None
             is_no_poster  = _ls_path is None
-            if _ls_path is None and rcfg.landscape_poster_crop and poster_path:
+            if _ls_path is None and (rcfg.landscape_poster_crop or rcfg.landscape_poster_first) and poster_path:
                 # A 16:9 cut of the poster art, faces kept in, else its upper
                 # part (titles mostly sit low on a poster), with our logo on.
                 logger.info(f"No backdrop for {tmdb_id} — landscape cropping the poster {poster_path}")
