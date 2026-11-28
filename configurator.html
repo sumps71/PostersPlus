@@ -3561,6 +3561,13 @@ try{if(localStorage.getItem('postersplus_theme')==='light')document.documentElem
                   <span class="range-val" id="rng-lls">1.00</span>
                 </div>
               </div>
+              <div class="field">
+                <label class="field-label" data-tip="Moves the logo (or title) up or down, as a fraction of the poster height. 0.00 is the tuned position; negative is up, positive is down. The badge stacked on the logo moves with it.">Logo Vertical Position</label>
+                <div class="range-row">
+                  <input type="range" id="cfg-landscape-logo-y" min="-0.20" max="0.20" step="0.01" value="0.00" oninput="updateRange(this,'rng-lly'); build(); queuePreviewReload()">
+                  <span class="range-val" id="rng-lly">0.00</span>
+                </div>
+              </div>
               </div>
               <!-- Logo placement — nothing to place when Textless is on. -->
               <div id="logo-size-fields" class="portrait-only">
@@ -7831,6 +7838,8 @@ function buildBaseParams({ usePlaceholders = false, domainOverride = null, full 
     }
     const _lls = n('cfg-landscape-logo-scale');
     if (Math.abs(_lls - 1) > 1e-6) params.set('landscape_logo_scale', _lls.toFixed(2));
+    const _lly = n('cfg-landscape-logo-y');
+    if (Math.abs(_lly) > 1e-6) params.set('landscape_logo_y', _lly.toFixed(2));
     // The sites are the portrait's list, sent here too for a landscape-only
     // URL, or with Own Sites landscape's own under a name of their own (the
     // saved settings keep that choice even while the switch above is off).
@@ -11093,7 +11102,7 @@ const _LANDSCAPE_ONLY_CONTROLS = ['cfg-landscape-art', ...LANDSCAPE_SOURCE_IDS, 
                                   'tog-landscape-greyscale', 'tog-landscape-greyscale-logo', 'tog-landscape-greyscale-rating',
                                   'cfg-landscape-badge-style', 'cfg-landscape-badge-text-color',
                                   'cfg-landscape-badge-shape', 'cfg-landscape-badge-case',
-                                  'tog-landscape-winner-star', 'cfg-landscape-logo-scale',
+                                  'tog-landscape-winner-star', 'cfg-landscape-logo-scale', 'cfg-landscape-logo-y',
                                   ...Object.keys(LANDSCAPE_BADGE_TUNING),
                                   'tog-landscape-rating-badges', 'tog-landscape-rating-badges-own',
                                   'cfg-landscape-rating-badges', 'cfg-landscape-rating-badge-kinds',
@@ -11563,6 +11572,7 @@ function importUrl(urlStr, { silent = false, settingsOnly = false, preserveClien
     for (const [id, [param, def, dec]] of Object.entries(LANDSCAPE_BADGE_TUNING))
       _setEl(id, p.get(param) || def.toFixed(dec));
     _setEl('cfg-landscape-logo-scale',  p.get('landscape_logo_scale') || '1.00');
+    _setEl('cfg-landscape-logo-y',      p.get('landscape_logo_y') || '0.00');
     _setEl('tog-landscape-rating-badges', p.get('landscape_rating_badges') || 'false');
     { const _lrbl = p.get('landscape_rating_badge_list');
       _setEl('tog-landscape-rating-badges-own', _lrbl !== null);

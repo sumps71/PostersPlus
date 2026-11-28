@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Landscape logo vertical position
+
+- New `landscape_logo_y` (`_ly`, `-0.2–0.2`, default `0`) and a Logo Vertical
+  Position slider move the landscape logo or title up or down.
+
 ### Mini Series follows TMDB's own Miniseries type
 
 - A show TMDB types as **Miniseries** gets the Mini Series sash with one

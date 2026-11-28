@@ -1649,6 +1649,8 @@ def _build_landscape(
     logo_baseline = floor
     logo_scale = max(0.5, min(1.5, float(getattr(cfg, "landscape_logo_scale", 1.0) or 1.0)))
     logo_top = int(height * _BADGE_TOP) if top_row else None
+    # landscape_logo_y: nudges the logo (or title) up or down, a fraction of the height.
+    logo_dy = int(height * max(-0.2, min(0.2, float(getattr(cfg, "landscape_logo_y", 0.0) or 0.0))))
     # The rank mark's corner: a top-row logo or info line on its side hangs
     # below it rather than under it.
     rank_layout = _rank_layout((width, height), cfg, rank, media_kind) if rank is not None else None
@@ -1663,11 +1665,13 @@ def _build_landscape(
 
     def _draw_logo_slot(target, baseline):
         if logo is not None:
-            return _draw_logo(target, logo, align, baseline, logo_top, logo_scale)
+            return _draw_logo(target, logo, align, baseline + logo_dy,
+                              None if logo_top is None else logo_top + logo_dy, logo_scale)
         if fallback_title:
             # Height comes back for the same reason it does from the logo: a
             # badge stacked above needs something to clear.
-            return _draw_title(target, fallback_title, align, baseline, logo_top, logo_scale)
+            return _draw_title(target, fallback_title, align, baseline + logo_dy,
+                               None if logo_top is None else logo_top + logo_dy, logo_scale)
         return 0, None, None
 
     # A centred line in a side logo's row is drawn first, on the centre, and
@@ -1690,9 +1694,9 @@ def _build_landscape(
         logo_height, logo_left, logo_right = _draw_logo_slot(image, logo_baseline)
     logo_box = None
     if logo_height and top_row:
-        logo_box = (logo_left, logo_top, logo_right, logo_top + logo_height)
+        logo_box = (logo_left, logo_top + logo_dy, logo_right, logo_top + logo_dy + logo_height)
     elif logo_height:
-        _base = int(height * _BASELINE) if logo_baseline is None else logo_baseline
+        _base = (int(height * _BASELINE) if logo_baseline is None else logo_baseline) + logo_dy
         logo_box = (logo_left, _base - logo_height, logo_right, _base)
 
     if stacked and top_row:

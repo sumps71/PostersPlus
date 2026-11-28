@@ -136,6 +136,7 @@ ALIASES: dict[str, str] = {
     "landscape_info_scale": "_is",
     "landscape_logo_pos": "_lp",
     "landscape_logo_scale": "_ls",
+    "landscape_logo_y": "_ly",
     "landscape_meta_order": "_mo",
     "landscape_poster_crop": "_pc",
     "landscape_rating_badge_max": "_rbm",

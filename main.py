@@ -2520,6 +2520,7 @@ class RequestConfig:
     #   landscape_badge_text_color — the dark pills' label colour
     #   landscape_winner_star      — a ★ on an award winner's pill
     #   landscape_logo_scale       — the logo's (or drawn title's) box, x0.5-1.5
+    #   landscape_logo_y           — the logo's vertical nudge, -0.2..0.2 of the height (+ down)
     #   landscape_rating_badges    — the rating_badges sites' scores on the info
     #                                line, in place of the weighted score
     landscape_greyscale: bool = False
@@ -2531,6 +2532,7 @@ class RequestConfig:
     landscape_badge_text_color: tuple[int, int, int] | None = None
     landscape_winner_star: bool = False
     landscape_logo_scale: float = 1.0
+    landscape_logo_y: float = 0.0   # vertical nudge, fraction of height; + is down
     landscape_rating_badges: bool = False
     # The info pill's Badge Settings, after portrait's Notch Settings (see
     # _LANDSCAPE_BADGE_TUNING for their ranges).  Landscape's own rather than
@@ -3172,7 +3174,8 @@ _SIGNATURE_OMIT_AT_DEFAULT = {"poster_width": 500, "accent_bar_style": "floating
                               "landscape_badge_shape": "pill", "landscape_badge_case": "auto",
                               "landscape_separator": "bullet",
                               "landscape_badge_text_color": None, "landscape_winner_star": False,
-                              "landscape_logo_scale": 1.0, "landscape_rating_badges": False,
+                              "landscape_logo_scale": 1.0, "landscape_logo_y": 0.0,
+                              "landscape_rating_badges": False,
                               "landscape_info_center": False, "landscape_rating_mode": "line",
                               "badge_quality_style": graphic_badges.DEFAULT_QUALITY_STYLE,
                               "badge_cert_style": graphic_badges.DEFAULT_CHIP_STYLE,
@@ -3443,6 +3446,7 @@ def build_request_config(params: dict) -> RequestConfig:
     cfg.landscape_badge_text_color = _parse_hex_color(params.get("landscape_badge_text_color"))
     cfg.landscape_winner_star     = _b("landscape_winner_star",     cfg.landscape_winner_star)
     cfg.landscape_logo_scale      = _f("landscape_logo_scale",      cfg.landscape_logo_scale, 0.5, 1.5)
+    cfg.landscape_logo_y          = _f("landscape_logo_y",          cfg.landscape_logo_y, -0.2, 0.2)
     for _name, (_lo, _hi) in _LANDSCAPE_BADGE_TUNING.items():
         setattr(cfg, _name, _f(_name, getattr(cfg, _name), _lo, _hi))
     cfg.landscape_rating_badges   = _b("landscape_rating_badges",   cfg.landscape_rating_badges)

@@ -99,6 +99,7 @@
  "landscape_info_scale": "_is",
  "landscape_logo_pos": "_lp",
  "landscape_logo_scale": "_ls",
+ "landscape_logo_y": "_ly",
  "landscape_poster_crop": "_pc",
  "landscape_poster_pick": "_pp",
  "landscape_rating_badges": "_rb",
