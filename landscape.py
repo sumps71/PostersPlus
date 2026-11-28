@@ -1664,6 +1664,8 @@ def _build_landscape(
             logo_baseline = info_box[1] - int(height * _STACK_GAP)
 
     def _draw_logo_slot(target, baseline):
+        if baseline is None:
+            baseline = int(height * _BASELINE)
         if logo is not None:
             return _draw_logo(target, logo, align, baseline + logo_dy,
                               None if logo_top is None else logo_top + logo_dy, logo_scale)
